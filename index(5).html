@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il Regime in Corrente Alternata - Classe III ITIS</title>
+<style>
+:root{
+ --bg:#f3f6fb;--card:#fff;--ink:#17243a;
+ --blue:#1455a0;--cyan:#12a9c7;--orange:#f18a35;
+ --green:#16865a;--muted:#65748b;--border:#dce4ef;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.65
+}
+header{
+ background:linear-gradient(120deg,#102d55,#1764a5,#12a9c7);
+ color:white;padding:55px 20px;text-align:center
+}
+header h1{font-size:clamp(30px,5vw,48px);margin:0}
+header p{font-size:18px}
+nav{
+ background:#102d55;position:sticky;top:0;z-index:10;
+ display:flex;flex-wrap:wrap;justify-content:center;gap:5px;
+ padding:10px
+}
+nav a{
+ color:white;text-decoration:none;padding:9px 13px;
+ border-radius:7px;font-size:13px
+}
+nav a:hover{background:#1764a5}
+main{max-width:1100px;margin:auto;padding:20px}
+section{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:14px;padding:27px;margin:25px 0;
+ box-shadow:0 3px 14px #17365b0c;
+ scroll-margin-top:70px
+}
+h2{color:var(--blue);font-size:27px;border-bottom:2px solid #dceaf8;padding-bottom:10px}
+h3{color:#1764a5;margin-top:27px}
+p{margin:12px 0}
+.card{
+ background:#f4f8fd;border-left:4px solid var(--cyan);
+ padding:16px;margin:15px 0;border-radius:7px
+}
+.formula{
+ background:#eaf3ff;color:#103e78;text-align:center;
+ padding:16px;border-radius:9px;font-size:19px;
+ font-weight:bold;margin:15px 0
+}
+.example{background:#fff8ed;border-left:4px solid var(--orange);
+ padding:16px;margin:16px 0;border-radius:7px}
+svg{max-width:100%;height:auto;display:block;margin:12px auto;overflow:visible}
+.diagram{
+ background:#f8fbff;border:1px solid var(--border);
+ border-radius:10px;padding:16px;margin:18px 0;overflow:hidden
+}
+.controls-panel{
+ background:#f1f6fc;border:1px solid #cfe0f5;border-radius:10px;
+ padding:14px 16px;margin-top:14px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:14px;align-items:center
+}
+.control-item{
+ background:#ffffff;border:1px solid #dde7f3;border-radius:8px;
+ padding:10px 12px
+}
+.control-item label{
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:13px;font-weight:bold;color:#17243a;margin-bottom:6px
+}
+.control-value{
+ color:var(--blue);background:#eaf3ff;padding:2px 8px;
+ border-radius:999px;font-size:12px;font-variant-numeric:tabular-nums
+}
+input[type=range],select{
+ width:100%;accent-color:var(--blue);cursor:pointer;margin:2px 0
+}
+select{
+ padding:7px;border-radius:6px;border:1px solid #cbd5e1;
+ font-weight:bold;color:#17243a;background:#fff
+}
+.readout-strip{
+ margin-top:12px;background:#eaf3ff;border-left:4px solid var(--blue);
+ border-radius:7px;padding:10px 14px;font-size:14px;color:#103e78;
+ display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+ font-variant-numeric:tabular-nums
+}
+.preset-row{
+ display:flex;flex-wrap:wrap;gap:6px;margin-top:8px
+}
+.preset-btn{
+ background:#e8f1fb;color:#123e70;border:1px solid #c3d8f0;
+ border-radius:6px;padding:6px 10px;font-size:12px;font-weight:bold;
+ cursor:pointer;margin:0
+}
+.preset-btn:hover{background:#d4e6fa}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#e8f1fb;color:#123e70}
+button{
+ background:var(--blue);color:white;border:0;
+ border-radius:7px;padding:11px 17px;cursor:pointer;
+ margin:7px 3px;font-size:14px
+}
+button:hover{background:#0b376c}
+.answer{display:none;background:#eaf7ed;padding:13px;
+ border-radius:7px;margin:10px 0}
+input[type=number]{padding:9px;width:100px;border:1px solid #aaa;border-radius:5px}
+.quiz label{display:block;padding:7px}
+.good{color:#168044;font-weight:bold}
+.bad{color:#c0392b;font-weight:bold}
+footer{text-align:center;padding:35px;background:#102d55;color:white}
+.small{color:var(--muted);font-size:13px}
+.wave{stroke-dasharray:1200;stroke-dashoffset:1200;
+ animation:draw 3.5s linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.coil-frame{
+ transform-box:fill-box;
+ transform-origin:center;
+ animation:coilPerspective var(--spin-dur, 4.5s) ease-in-out infinite;
+}
+@keyframes coilPerspective{
+ 0%{transform:scaleX(1)}
+ 25%{transform:scaleX(0.16)}
+ 50%{transform:scaleX(-1)}
+ 75%{transform:scaleX(-0.16)}
+ 100%{transform:scaleX(1)}
+}
+@media(max-width:600px){
+ main{padding:9px}section{padding:17px}
+ nav a{font-size:11px;padding:7px}
+ table{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>IL REGIME IN CORRENTE ALTERNATA</h1>
+ <p>Corso di Elettronica ed Elettrotecnica – Classe III ITIS</p>
+ <p>Dal generatore sinusoidale all'oscilloscopio</p>
+</header>
+
+<nav>
+ <a href="#intro">Introduzione</a>
+ <a href="#generazione">1. Generazione</a>
+ <a href="#segnali">2. Segnali</a>
+ <a href="#efficace">3. Valore efficace</a>
+ <a href="#reattanza">4. Reattanza</a>
+ <a href="#oscilloscopio">5. Oscilloscopio</a>
+ <a href="#esercizi">Esercizi</a>
+ <a href="#verifica">Verifica</a>
+</nav>
+
+<main>
+
+<section id="intro">
+<h2>Introduzione al regime alternato</h2>
+<p>In un circuito elettrico possiamo avere grandezze che rimangono
+costanti nel tempo oppure grandezze che variano periodicamente.</p>
+<div class="diagram">
+<svg viewBox="0 0 640 230" width="100%">
+ <rect x="10" y="10" width="620" height="210" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <g stroke="#eef3f8" stroke-width="1">
+  <line x1="60" y1="30" x2="60" y2="195"/>
+  <line x1="185" y1="30" x2="185" y2="195"/>
+  <line x1="310" y1="30" x2="310" y2="195"/>
+  <line x1="435" y1="30" x2="435" y2="195"/>
+  <line x1="560" y1="30" x2="560" y2="195"/>
+ </g>
+ <line x1="55" y1="145" x2="595" y2="145" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+ <line x1="55" y1="82" x2="595" y2="82" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 3"/>
+ <line x1="60" y1="54" x2="585" y2="54" stroke="#1455a0" stroke-width="3.5" stroke-linecap="round"/>
+ <text x="68" y="42" fill="#1455a0" font-size="13" font-weight="bold">Corrente continua (CC) — valore costante</text>
+ <text x="44" y="58" fill="#64748b" font-size="11" text-anchor="end">+V</text>
+ <text x="44" y="86" fill="#64748b" font-size="11" text-anchor="end">0</text>
+ <path d="M60 145 Q125 108 190 145 T320 145 T450 145 T580 145"
+  fill="none" stroke="#f18a35" stroke-width="3.5" stroke-linecap="round"/>
+ <text x="68" y="106" fill="#e06d1b" font-size="13" font-weight="bold">Corrente alternata sinusoidale (CA) — varia periodicamente</text>
+ <text x="44" y="149" fill="#64748b" font-size="11" text-anchor="end">0</text>
+ <text x="595" y="198" fill="#475569" font-size="12" text-anchor="end">Tempo (t) →</text>
+</svg>
+</div>
+<div class="card">
+<b>Corrente continua (CC):</b> mantiene costante il proprio verso.
+<br><b>Corrente alternata (CA):</b> cambia periodicamente verso e,
+in generale, intensità.
+</div>
+<p>Nel percorso studieremo soprattutto il regime sinusoidale,
+molto importante nella produzione e distribuzione dell'energia elettrica.</p>
+</section>
+
+<section id="generazione">
+<h2>PARTE 1 – Generazione della tensione sinusoidale</h2>
+
+<h3>1.1 Il principio di funzionamento</h3>
+<p>Immaginiamo una spira rettangolare che ruota con velocità
+angolare costante all'interno del campo magnetico prodotto da
+due magneti permanenti, uno con polo Nord e uno con polo Sud.</p>
+<p>Durante la rotazione, il flusso magnetico concatenato con la
+spira varia nel tempo. Secondo la legge di Faraday-Neumann-Lenz,
+questa variazione genera una forza elettromotrice indotta.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 640 290" width="100%">
+ <rect x="10" y="10" width="620" height="270" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <rect x="35" y="75" width="95" height="130" rx="10" fill="#d94747" stroke="#9e2a2a" stroke-width="2"/>
+ <text x="82" y="148" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="bold">N</text>
+ <text x="82" y="176" text-anchor="middle" fill="#ffe4e4" font-size="12">POLO NORD</text>
+
+ <rect x="510" y="75" width="95" height="130" rx="10" fill="#2874c8" stroke="#184d8a" stroke-width="2"/>
+ <text x="557" y="148" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="bold">S</text>
+ <text x="557" y="176" text-anchor="middle" fill="#dbeafe" font-size="12">POLO SUD</text>
+
+ <g stroke="#12a9c7" stroke-width="2.2" fill="none">
+  <path d="M138 100 H496"/>
+  <polygon points="502,100 492,95 492,105" fill="#12a9c7" stroke="none"/>
+  <path d="M138 140 H496"/>
+  <polygon points="502,140 492,135 492,145" fill="#12a9c7" stroke="none"/>
+  <path d="M138 180 H496"/>
+  <polygon points="502,180 492,175 492,185" fill="#12a9c7" stroke="none"/>
+ </g>
+ <text id="bFieldLabel" x="320" y="62" text-anchor="middle" fill="#0e7490" font-size="13" font-weight="bold">Campo magnetico B = 1,0 T (da N verso S)</text>
+
+ <line x1="175" y1="140" x2="465" y2="140" stroke="#334155" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="455" y="128" text-anchor="end" fill="#334155" font-size="11" font-weight="bold">Asse di rotazione</text>
+
+ <g transform="translate(320, 140)">
+  <g id="spiraFrame" class="coil-frame">
+   <rect x="-82" y="-44" width="164" height="88" rx="6" fill="rgba(241, 138, 53, 0.14)" stroke="#f18a35" stroke-width="5"/>
+   <line x1="-82" y1="-44" x2="-82" y2="44" stroke="#e06d1b" stroke-width="6" stroke-linecap="round"/>
+   <line x1="82" y1="-44" x2="82" y2="44" stroke="#1455a0" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <circle cx="0" cy="0" r="6" fill="#17243a"/>
+ </g>
+
+ <path d="M292 84 A34 14 0 1 1 348 84" fill="none" stroke="#1455a0" stroke-width="2.2"/>
+ <polygon points="348,84 341,78 340,87" fill="#1455a0"/>
+ <text x="320" y="248" text-anchor="middle" fill="#17243a" font-size="13" font-weight="bold">Spira rotante attorno al proprio asse tra i due magneti permanenti</text>
+</svg>
+
+<div class="controls-panel">
+ <div class="control-item">
+  <label for="genFreq">Frequenza di rotazione f <span class="control-value" id="genFreqVal">50 Hz</span></label>
+  <input type="range" id="genFreq" min="10" max="100" step="5" value="50" oninput="updateGenerator()">
+ </div>
+ <div class="control-item">
+  <label for="genB">Induzione magnetica B <span class="control-value" id="genBVal">1,0 T</span></label>
+  <input type="range" id="genB" min="0.2" max="2.0" step="0.2" value="1.0" oninput="updateGenerator()">
+ </div>
+</div>
+<div class="readout-strip" id="genReadout">
+ <span><b>Pulsazione ω:</b> 314,16 rad/s</span>
+ <span><b>Periodo T:</b> 20,0 ms</span>
+ <span><b>E<sub>max</sub> (N=1, S=0,1 m²):</b> 31,42 V</span>
+</div>
+</div>
+
+<p>Il flusso magnetico attraverso una spira piana è:</p>
+<div class="formula">Φ = B · S · cos(θ)</div>
+<p>Dove B è l'induzione magnetica, S è l'area della spira e θ
+è l'angolo tra il campo magnetico e la normale alla superficie.</p>
+
+<p>Se la spira ruota uniformemente, possiamo scrivere:</p>
+<div class="formula">θ = ωt</div>
+<p>La legge di Faraday fornisce, in modulo e scegliendo opportunamente
+l'origine dei tempi:</p>
+<div class="formula">e(t) = E<sub>max</sub> · sin(ωt)</div>
+<p>Con N spire:</p>
+<div class="formula">E<sub>max</sub> = N · B · S · ω</div>
+
+<div class="card">
+<b>Attenzione:</b> la forma seno o coseno dipende dalla posizione
+iniziale scelta per la spira. Il risultato fisico è una tensione
+sinusoidale.
+</div>
+
+<h3>1.2 La sinusoide generata</h3>
+<div class="diagram">
+<svg id="sinSvg" viewBox="0 0 640 270" width="100%">
+ <rect x="10" y="10" width="620" height="250" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <g stroke="#f1f5f9" stroke-width="1">
+  <line x1="70" y1="65" x2="590" y2="65"/>
+  <line x1="70" y1="195" x2="590" y2="195"/>
+  <line x1="195" y1="35" x2="195" y2="215"/>
+  <line x1="320" y1="35" x2="320" y2="215"/>
+  <line x1="445" y1="35" x2="445" y2="215"/>
+  <line x1="570" y1="35" x2="570" y2="215"/>
+ </g>
+ <line x1="55" y1="130" x2="600" y2="130" stroke="#334155" stroke-width="1.8"/>
+ <polygon points="604,130 595,126 595,134" fill="#334155"/>
+ <line x1="70" y1="218" x2="70" y2="30" stroke="#334155" stroke-width="1.8"/>
+ <polygon points="70,26 66,35 74,35" fill="#334155"/>
+
+ <text x="52" y="36" fill="#17243a" font-size="13" font-weight="bold" text-anchor="end">e(t)</text>
+ <text x="602" y="148" fill="#17243a" font-size="13" font-weight="bold" text-anchor="end">t</text>
+ <text x="62" y="69" fill="#1455a0" font-size="11" font-weight="bold" text-anchor="end">+Emax</text>
+ <text x="62" y="199" fill="#1455a0" font-size="11" font-weight="bold" text-anchor="end">-Emax</text>
+
+ <path id="sinCurvePath" d="M70 130 Q132.5 55 195 130 T320 130 T445 130 T570 130"
+  fill="none" stroke="#e87932" stroke-width="3.5" stroke-linecap="round"/>
+
+ <line id="sinPeriodLine" x1="70" y1="226" x2="320" y2="226" stroke="#1455a0" stroke-width="2"/>
+ <line x1="70" y1="220" x2="70" y2="232" stroke="#1455a0" stroke-width="2"/>
+ <line id="sinPeriodEndTick" x1="320" y1="220" x2="320" y2="232" stroke="#1455a0" stroke-width="2"/>
+ <text id="sinPeriodText" x="195" y="246" fill="#1455a0" font-size="12" font-weight="bold" text-anchor="middle">Periodo T (1 ciclo completo)</text>
+</svg>
+
+<div class="controls-panel">
+ <div class="control-item">
+  <label for="sinFreq">Frequenza f <span class="control-value" id="sinFreqVal">50 Hz</span></label>
+  <input type="range" id="sinFreq" min="25" max="200" step="5" value="50" oninput="updateSinWave()">
+ </div>
+ <div class="control-item">
+  <label for="sinAmp">Ampiezza di picco E<sub>max</sub> <span class="control-value" id="sinAmpVal">65 px</span></label>
+  <input type="range" id="sinAmp" min="20" max="65" step="5" value="65" oninput="updateSinWave()">
+ </div>
+</div>
+<div class="readout-strip" id="sinReadout">
+ <span><b>Frequenza f:</b> 50 Hz</span>
+ <span><b>Periodo T:</b> 20,00 ms</span>
+ <span><b>Pulsazione ω:</b> 314,2 rad/s</span>
+</div>
+</div>
+
+<h3>1.3 Il concetto di fase</h3>
+<p>La fase indica la posizione angolare istantanea della
+grandezza sinusoidale rispetto a un riferimento.</p>
+<div class="formula">v(t) = V<sub>max</sub> sin(ωt + φ)</div>
+<p>φ è la fase iniziale. Due sinusoidi possono avere la stessa
+frequenza ma iniziare in momenti diversi.</p>
+
+<div class="diagram">
+<svg id="phaseSvg" viewBox="0 0 640 275" width="100%">
+ <rect x="10" y="10" width="620" height="255" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <rect x="24" y="20" width="592" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+ <line x1="40" y1="36" x2="70" y2="36" stroke="#1455a0" stroke-width="3.5"/>
+ <text x="78" y="41" fill="#1455a0" font-size="12" font-weight="bold">Segnale A: v₁(t) = Vmax sin(ωt)</text>
+ <line x1="325" y1="36" x2="355" y2="36" stroke="#e87932" stroke-width="3.5"/>
+ <text id="phaseLegendB" x="363" y="41" fill="#e06d1b" font-size="12" font-weight="bold">Segnale B: v₂(t) = Vmax sin(ωt + 60°)</text>
+
+ <line x1="55" y1="145" x2="600" y2="145" stroke="#475569" stroke-width="1.6"/>
+ <line x1="65" y1="70" x2="65" y2="220" stroke="#475569" stroke-width="1.6"/>
+ <text x="602" y="163" fill="#334155" font-size="12" font-weight="bold" text-anchor="end">t</text>
+
+ <path id="phaseWaveA" d="" fill="none" stroke="#1455a0" stroke-width="3.2" stroke-linecap="round"/>
+ <path id="phaseWaveB" d="" fill="none" stroke="#e87932" stroke-width="3.2" stroke-dasharray="7 3" stroke-linecap="round"/>
+
+ <text id="phaseCaption" x="320" y="246" text-anchor="middle" fill="#17243a" font-size="12" font-weight="bold">Sfasamento φ = +60° (Segnale B in anticipo rispetto ad A)</text>
+</svg>
+
+<div class="controls-panel">
+ <div class="control-item">
+  <label for="phaseAngle">Sfasamento iniziale φ <span class="control-value" id="phaseAngleVal">+60°</span></label>
+  <input type="range" id="phaseAngle" min="-180" max="180" step="15" value="60" oninput="updatePhaseDiagram()">
+  <div class="preset-row">
+   <button type="button" class="preset-btn" onclick="setPhase(-90)">-90° (Ritardo)</button>
+   <button type="button" class="preset-btn" onclick="setPhase(0)">0° (In fase)</button>
+   <button type="button" class="preset-btn" onclick="setPhase(90)">+90° (Anticipo)</button>
+  </div>
+ </div>
+</div>
+<div class="readout-strip" id="phaseReadout">
+ <span><b>Sfasamento φ:</b> +60° (+1,05 rad)</span>
+ <span><b>Condizione:</b> Segnale B in anticipo</span>
+</div>
+</div>
+<div class="card">
+<b>In pratica:</b> se una sinusoide raggiunge il massimo prima
+dell'altra, è in anticipo di fase. Se lo raggiunge dopo,
+è in ritardo di fase.
+</div>
+<p>La fase si misura in gradi oppure in radianti.
+Un giro completo corrisponde a 360° oppure 2π radianti.</p>
+
+<div class="example">
+<b>Esempio svolto</b><br>
+Un generatore ruota a 50 Hz. Calcolare la pulsazione.
+<br>ω = 2πf = 2 · 3,14 · 50 = <b>314 rad/s</b>.
+</div>
+</section>
+
+<section id="segnali">
+<h2>PARTE 2 – I segnali periodici</h2>
+<p>Un segnale periodico è una grandezza che ripete la stessa
+evoluzione dopo un intervallo di tempo T.</p>
+
+<h3>2.1 Onda sinusoidale</h3>
+<div class="diagram">
+<svg viewBox="0 0 560 190" width="100%">
+ <rect x="8" y="8" width="544" height="174" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <line x1="30" y1="95" x2="530" y2="95" stroke="#64748b" stroke-width="1.5"/>
+ <line x1="35" y1="22" x2="35" y2="168" stroke="#64748b" stroke-width="1.5"/>
+ <path d="M35 95 Q92.5 32 150 95 T265 95 T380 95 T495 95"
+  fill="none" stroke="#1455a0" stroke-width="3.5" stroke-linecap="round"/>
+ <text x="530" y="113" fill="#475569" font-size="11" text-anchor="end">t</text>
+</svg>
+</div>
+<p>È il segnale tipico della tensione prodotta da un alternatore.
+Varia in modo continuo e regolare.</p>
+
+<h3>2.2 Onda quadra</h3>
+<div class="diagram">
+<svg viewBox="0 0 560 190" width="100%">
+ <rect x="8" y="8" width="544" height="174" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <line x1="30" y1="95" x2="530" y2="95" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+ <line x1="35" y1="22" x2="35" y2="168" stroke="#64748b" stroke-width="1.5"/>
+ <path d="M35 145 V45 H155 V145 H275 V45 H395 V145 H515 V45"
+  fill="none" stroke="#e87932" stroke-width="3.5" stroke-linejoin="miter"/>
+ <text x="530" y="113" fill="#475569" font-size="11" text-anchor="end">t</text>
+</svg>
+</div>
+<p>Alterna due livelli di tensione. È frequente nei circuiti
+digitali e nei segnali di comando.</p>
+
+<h3>2.3 Onda triangolare</h3>
+<div class="diagram">
+<svg viewBox="0 0 560 190" width="100%">
+ <rect x="8" y="8" width="544" height="174" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <g stroke="#f1f5f9" stroke-width="1">
+  <line x1="35" y1="45" x2="525" y2="45"/>
+  <line x1="35" y1="145" x2="525" y2="145"/>
+  <line x1="155" y1="25" x2="155" y2="165"/>
+  <line x1="275" y1="25" x2="275" y2="165"/>
+  <line x1="395" y1="25" x2="395" y2="165"/>
+  <line x1="515" y1="25" x2="515" y2="165"/>
+ </g>
+ <line x1="30" y1="95" x2="530" y2="95" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+ <line x1="35" y1="22" x2="35" y2="168" stroke="#64748b" stroke-width="1.5"/>
+ <!-- Onda triangolare simmetrica e regolare: periodo 120px (semiperiodo 60px), picchi a y=45 e y=145 -->
+ <polyline points="35,95 65,45 125,145 185,45 245,145 305,45 365,145 425,45 485,145 515,95"
+  fill="none" stroke="#16865a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+ <text x="26" y="49" fill="#64748b" font-size="10" text-anchor="end">+Vp</text>
+ <text x="26" y="99" fill="#64748b" font-size="10" text-anchor="end">0</text>
+ <text x="26" y="149" fill="#64748b" font-size="10" text-anchor="end">-Vp</text>
+ <text x="530" y="113" fill="#475569" font-size="11" text-anchor="end">t</text>
+</svg>
+</div>
+<p>Presenta tratti di salita e discesa lineari e simmetrici.</p>
+
+<h3>2.4 Onda a dente di sega</h3>
+<div class="diagram">
+<svg viewBox="0 0 560 190" width="100%">
+ <rect x="8" y="8" width="544" height="174" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <line x1="30" y1="95" x2="530" y2="95" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+ <line x1="35" y1="22" x2="35" y2="168" stroke="#64748b" stroke-width="1.5"/>
+ <path d="M35 145 L155 45 L155 145 L275 45 L275 145 L395 45 L395 145 L515 45"
+  fill="none" stroke="#8e44ad" stroke-width="3.5" stroke-linejoin="round"/>
+ <text x="530" y="113" fill="#475569" font-size="11" text-anchor="end">t</text>
+</svg>
+</div>
+<p>Presenta una salita lineare e un rapido ritorno al livello iniziale
+(nella versione rappresentata).</p>
+
+<h3>2.5 Le grandezze caratteristiche</h3>
+<table>
+<tr><th>Grandezza</th><th>Significato</th><th>Unità</th></tr>
+<tr><td>Periodo T</td><td>Durata di un ciclo completo</td><td>secondi (s)</td></tr>
+<tr><td>Frequenza f</td><td>Numero di cicli al secondo</td><td>hertz (Hz)</td></tr>
+<tr><td>Valore di picco Vp</td><td>Massimo valore rispetto allo zero</td><td>volt (V)</td></tr>
+<tr><td>Picco-picco Vpp</td><td>Differenza tra massimo e minimo</td><td>volt (V)</td></tr>
+</table>
+<div class="formula">f = 1/T &nbsp;&nbsp;&nbsp; T = 1/f</div>
+<div class="formula">Vpp = Vmax - Vmin</div>
+
+<div class="card">
+Se il segnale è simmetrico rispetto allo zero:
+<br><b>Vpp = 2 · Vp</b>
+<br>Quindi, se Vp = 5 V, il valore picco-picco è 10 V.
+</div>
+
+<h3>2.6 Esempio svolto</h3>
+<div class="example">
+Un segnale ha un periodo di 4 ms.
+<br>Convertiamo: T = 0,004 s.
+<br>f = 1/0,004 = <b>250 Hz</b>.
+<br>Se il valore massimo è +8 V e il minimo è -8 V:
+<br>Vpp = 8 - (-8) = <b>16 V</b>.
+</div>
+</section>
+
+<section id="efficace">
+<h2>PARTE 3 – Il valore efficace</h2>
+<p>Il valore efficace di una grandezza alternata rappresenta
+il valore della grandezza continua che produrrebbe lo stesso
+effetto termico su una resistenza.</p>
+
+<h3>3.1 Significato fisico</h3>
+<p>Immaginiamo una resistenza collegata prima a una batteria
+e poi a un generatore alternato. Se il riscaldamento è uguale,
+le due tensioni hanno lo stesso valore efficace.</p>
+
+<div class="formula">
+V<sub>eff</sub> = √[ (1/T) ∫₀ᵀ v²(t) dt ]
+</div>
+<p>Per una sinusoide pura:</p>
+<div class="formula">
+V<sub>eff</sub> = Vp / √2 ≈ 0,707 · Vp
+</div>
+<p>Analogamente:</p>
+<div class="formula">I<sub>eff</sub> = Ip / √2</div>
+
+<h3>3.2 Valore efficace delle diverse forme d'onda</h3>
+<table>
+<tr><th>Forma d'onda</th><th>Valore efficace</th></tr>
+<tr><td>Sinusoidale</td><td>Vp / √2</td></tr>
+<tr><td>Quadra simmetrica</td><td>Vp</td></tr>
+<tr><td>Triangolare simmetrica</td><td>Vp / √3</td></tr>
+<tr><td>Dente di sega simmetrico</td><td>Vp / √3</td></tr>
+</table>
+<p>Queste formule valgono per segnali centrati sullo zero e
+con le forme ideali indicate. Per segnali con componente continua
+o duty cycle diverso, il calcolo deve essere adattato.</p>
+
+<h3>3.3 Esempio svolto</h3>
+<div class="example">
+Una tensione sinusoidale ha valore massimo di 325 V.
+<br>Calcolare il valore efficace.
+<br>Veff = 325 / 1,414 = <b>229,8 V</b>.
+<br>Il valore è approssimativamente 230 V.
+</div>
+
+<div class="card">
+<b>Da ricordare:</b> quando leggiamo 230 V sulla rete elettrica
+domestica, stiamo indicando il valore efficace, non il valore
+massimo della sinusoide.
+</div>
+</section>
+
+<section id="reattanza">
+<h2>PARTE 4 – Reattanza induttiva e capacitiva</h2>
+
+<h3>4.1 L'induttore</h3>
+<p>L'induttore è un componente costituito da un avvolgimento
+di filo. Quando è attraversato da corrente, genera un campo
+magnetico e immagazzina energia in esso.</p>
+<div class="formula">X<sub>L</sub> = 2πfL = ωL</div>
+<p>La reattanza induttiva si misura in ohm (Ω).</p>
+<p>All'aumentare della frequenza, aumenta la reattanza induttiva.</p>
+
+<h3>4.2 Collegamento degli induttori</h3>
+<p><b>In serie:</b> le induttanze si sommano, se non vi è
+accoppiamento magnetico significativo.</p>
+<div class="formula">Ltot = L1 + L2 + L3</div>
+<p><b>In parallelo:</b> per induttori ideali non accoppiati:</p>
+<div class="formula">1/Ltot = 1/L1 + 1/L2 + 1/L3</div>
+
+<div class="example">
+<b>Esempio:</b> L1 = 10 mH e L2 = 20 mH in serie.
+<br>Ltot = 10 + 20 = <b>30 mH</b>.
+</div>
+
+<h3>4.3 Il condensatore</h3>
+<p>Il condensatore è formato da due armature conduttrici
+separate da un materiale isolante. Immagazzina energia
+nel campo elettrico.</p>
+<div class="formula">
+X<sub>C</sub> = 1/(2πfC) = 1/(ωC)
+</div>
+<p>La reattanza capacitiva si misura in ohm.</p>
+<p>All'aumentare della frequenza, la reattanza capacitiva diminuisce.</p>
+
+<h3>4.4 Collegamento dei condensatori</h3>
+<p><b>In parallelo:</b> le capacità si sommano.</p>
+<div class="formula">Ctot = C1 + C2 + C3</div>
+<p><b>In serie:</b> si sommano gli inversi delle capacità.</p>
+<div class="formula">1/Ctot = 1/C1 + 1/C2 + 1/C3</div>
+
+<div class="example">
+<b>Esempio:</b> due condensatori da 10 µF e 20 µF
+collegati in parallelo.
+<br>Ctot = 10 + 20 = <b>30 µF</b>.
+</div>
+
+<h3>Simulazione interattiva – Collegamento Serie / Parallelo (R, L, C)</h3>
+<div class="diagram">
+<svg id="netSvg" viewBox="0 0 640 215" width="100%">
+ <rect x="10" y="10" width="620" height="195" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <g id="netDiagramContent"></g>
+</svg>
+
+<div class="controls-panel">
+ <div class="control-item">
+  <label for="netComp">Tipo di componente <span class="control-value" id="netCompVal">Resistori (Ω)</span></label>
+  <select id="netComp" onchange="updateNetworkSim()">
+   <option value="R" selected>Resistori R (Ω)</option>
+   <option value="L">Induttori L (mH)</option>
+   <option value="C">Condensatori C (µF)</option>
+  </select>
+ </div>
+ <div class="control-item">
+  <label for="netTopo">Collegamento <span class="control-value" id="netTopoVal">Serie</span></label>
+  <select id="netTopo" onchange="updateNetworkSim()">
+   <option value="series" selected>Collegamento in Serie</option>
+   <option value="parallel">Collegamento in Parallelo</option>
+  </select>
+ </div>
+ <div class="control-item">
+  <label for="netVal1">Valore componente 1 <span class="control-value" id="netVal1Label">10 Ω</span></label>
+  <input type="range" id="netVal1" min="5" max="100" step="5" value="10" oninput="updateNetworkSim()">
+ </div>
+ <div class="control-item">
+  <label for="netVal2">Valore componente 2 <span class="control-value" id="netVal2Label">20 Ω</span></label>
+  <input type="range" id="netVal2" min="5" max="100" step="5" value="20" oninput="updateNetworkSim()">
+ </div>
+</div>
+<div class="readout-strip" id="netReadout">
+ <span><b>Valore equivalente:</b> 30,00 Ω</span>
+ <span><b>Formula applicata:</b> Req = R1 + R2</span>
+ <span><b>Nota:</b> R e L si sommano in serie; C in parallelo</span>
+</div>
+</div>
+
+<h3>4.5 Anticipo e ritardo di fase</h3>
+<p>In un circuito puramente resistivo, tensione e corrente
+sono in fase.</p>
+<p>In un induttore ideale, la corrente è in ritardo di 90°
+rispetto alla tensione.</p>
+<p>In un condensatore ideale, la corrente è in anticipo di 90°
+rispetto alla tensione.</p>
+
+<div class="diagram">
+<svg id="reactanceSvg" viewBox="0 0 640 285" width="100%">
+ <rect x="10" y="10" width="620" height="265" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <rect x="24" y="20" width="592" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+ <line x1="42" y1="36" x2="74" y2="36" stroke="#1455a0" stroke-width="3.5"/>
+ <text x="82" y="41" fill="#1455a0" font-size="12" font-weight="bold">Tensione v(t)</text>
+ <line x1="215" y1="36" x2="247" y2="36" stroke="#e87932" stroke-width="3.5"/>
+ <text id="reactanceLegendI" x="255" y="41" fill="#e06d1b" font-size="12" font-weight="bold">Corrente i(t) in anticipo di 90° (Condensatore C)</text>
+
+ <line x1="55" y1="150" x2="600" y2="150" stroke="#475569" stroke-width="1.6"/>
+ <line x1="65" y1="70" x2="65" y2="230" stroke="#475569" stroke-width="1.6"/>
+ <text x="602" y="168" fill="#334155" font-size="12" font-weight="bold" text-anchor="end">t</text>
+
+ <path id="vReactWave" d="" fill="none" stroke="#1455a0" stroke-width="3.2" stroke-linecap="round"/>
+ <path id="iReactWave" d="" fill="none" stroke="#e87932" stroke-width="3.2" stroke-linecap="round"/>
+
+ <text id="reactanceCaption" x="320" y="258" text-anchor="middle" fill="#17243a" font-size="12" font-weight="bold">Condensatore ideale: corrente in anticipo di 90° rispetto alla tensione</text>
+</svg>
+
+<div class="controls-panel">
+ <div class="control-item">
+  <label for="compType">Componente ideale <span class="control-value" id="compTypeVal">Condensatore C</span></label>
+  <select id="compType" onchange="updateReactanceDiagram()">
+   <option value="C" selected>Condensatore ideale (I in anticipo di 90°)</option>
+   <option value="L">Induttore ideale (I in ritardo di 90°)</option>
+   <option value="R">Resistore ideale (I in fase, 0°)</option>
+  </select>
+ </div>
+ <div class="control-item">
+  <label for="reactFreq">Frequenza f <span class="control-value" id="reactFreqVal">50 Hz</span></label>
+  <input type="range" id="reactFreq" min="20" max="500" step="10" value="50" oninput="updateReactanceDiagram()">
+ </div>
+ <div class="control-item">
+  <label for="compValue">Valore L (mH) / C (µF) / R (Ω) <span class="control-value" id="compValueVal">100 µF</span></label>
+  <input type="range" id="compValue" min="10" max="200" step="10" value="100" oninput="updateReactanceDiagram()">
+ </div>
+</div>
+<div class="readout-strip" id="reactReadout">
+ <span><b>X<sub>C</sub>:</b> 31,83 Ω</span>
+ <span><b>Sfasamento corrente:</b> +90° (anticipo)</span>
+ <span><b>Effetto frequenza:</b> XC cala se f aumenta</span>
+</div>
+</div>
+<p>Nel disegno la corrente arancione è anticipata rispetto
+alla tensione blu. Per l'induttore ideale si verifica invece
+il caso opposto.</p>
+
+<h3>4.6 Tabella riepilogativa</h3>
+<table>
+<tr><th>Componente</th><th>Reattanza</th><th>Fase</th></tr>
+<tr><td>Resistenza ideale</td><td>R</td><td>0°</td></tr>
+<tr><td>Induttore ideale</td><td>XL = ωL</td><td>I in ritardo di 90°</td></tr>
+<tr><td>Condensatore ideale</td><td>XC = 1/ωC</td><td>I in anticipo di 90°</td></tr>
+</table>
+
+<h3>4.7 Esercizi svolti</h3>
+<div class="example">
+<b>Induttore:</b> L = 100 mH, f = 50 Hz.
+<br>XL = 2 · 3,14 · 50 · 0,1
+<br><b>XL = 31,4 Ω</b>.
+</div>
+<div class="example">
+<b>Condensatore:</b> C = 100 µF, f = 50 Hz.
+<br>C = 0,0001 F.
+<br>XC = 1/(2 · 3,14 · 50 · 0,0001)
+<br><b>XC ≈ 31,8 Ω</b>.
+</div>
+</section>
+
+<section id="oscilloscopio">
+<h2>PARTE 5 – L'oscilloscopio</h2>
+
+<h3>5.1 Che cos'è?</h3>
+<p>L'oscilloscopio è uno strumento che permette di visualizzare
+l'andamento di una tensione elettrica nel tempo.</p>
+<p>L'asse verticale rappresenta la tensione, mentre quello
+orizzontale rappresenta il tempo.</p>
+<div class="diagram">
+<svg viewBox="0 0 640 315" width="100%">
+ <rect x="10" y="10" width="620" height="295" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+ <rect x="35" y="22" width="570" height="248" rx="12" fill="#0f2338" stroke="#1e3a5f" stroke-width="3"/>
+ <g stroke="#335170" stroke-width="1">
+  <line x1="92" y1="24" x2="92" y2="268"/>
+  <line x1="149" y1="24" x2="149" y2="268"/>
+  <line x1="206" y1="24" x2="206" y2="268"/>
+  <line x1="263" y1="24" x2="263" y2="268"/>
+  <line x1="320" y1="24" x2="320" y2="268"/>
+  <line x1="377" y1="24" x2="377" y2="268"/>
+  <line x1="434" y1="24" x2="434" y2="268"/>
+  <line x1="491" y1="24" x2="491" y2="268"/>
+  <line x1="548" y1="24" x2="548" y2="268"/>
+
+  <line x1="37" y1="63" x2="603" y2="63"/>
+  <line x1="37" y1="104" x2="603" y2="104"/>
+  <line x1="37" y1="146" x2="603" y2="146"/>
+  <line x1="37" y1="188" x2="603" y2="188"/>
+  <line x1="37" y1="229" x2="603" y2="229"/>
+ </g>
+ <line x1="37" y1="146" x2="603" y2="146" stroke="#6488ad" stroke-width="1.5"/>
+ <line x1="320" y1="24" x2="320" y2="268" stroke="#6488ad" stroke-width="1.5"/>
+
+ <path id="scopeTrace" d="" fill="none" stroke="#4ade80" stroke-width="3.8" stroke-linecap="round"/>
+
+ <text x="320" y="294" fill="#17243a" font-size="13" font-weight="bold" text-anchor="middle">Schermata di un oscilloscopio con traccia sinusoidale</text>
+</svg>
+
+<div class="controls-panel">
+ <div class="control-item">
+  <label for="scopeVoltDiv">Volt/div <span class="control-value" id="scopeVoltDivVal">1,0 V/div</span></label>
+  <input type="range" id="scopeVoltDiv" min="0.5" max="5" step="0.5" value="1" oninput="updateScopeSim()">
+ </div>
+ <div class="control-item">
+  <label for="scopeTimeDiv">Time/div <span class="control-value" id="scopeTimeDivVal">0,2 ms/div</span></label>
+  <input type="range" id="scopeTimeDiv" min="0.1" max="1.0" step="0.1" value="0.2" oninput="updateScopeSim()">
+ </div>
+ <div class="control-item">
+  <label for="scopeFreq">Frequenza segnale f <span class="control-value" id="scopeFreqVal">1000 Hz</span></label>
+  <input type="range" id="scopeFreq" min="200" max="2500" step="100" value="1000" oninput="updateScopeSim()">
+ </div>
+</div>
+<div class="readout-strip" id="scopeReadout">
+ <span><b>Segnale:</b> 4,0 Vpp (2,0 Vp)</span>
+ <span><b>Periodo T:</b> 1,00 ms (5,0 div)</span>
+ <span><b>Altezza traccia:</b> 4,0 div</span>
+</div>
+</div>
+
+<h3>5.2 Le impostazioni fondamentali</h3>
+<table>
+<tr><th>Comando</th><th>Funzione</th></tr>
+<tr><td>Volt/div</td><td>Scala verticale: volt per divisione</td></tr>
+<tr><td>Time/div</td><td>Scala orizzontale: tempo per divisione</td></tr>
+<tr><td>Trigger</td><td>Stabilizza la visualizzazione del segnale</td></tr>
+<tr><td>Position</td><td>Sposta la traccia sullo schermo</td></tr>
+<tr><td>Coupling AC/DC</td><td>Seleziona l'accoppiamento del canale</td></tr>
+</table>
+
+<h3>5.3 Esperienza di laboratorio n. 1</h3>
+<div class="card">
+<b>Titolo:</b> Visualizzazione e misura di un segnale sinusoidale.
+<br><b>Obiettivo:</b> misurare periodo, frequenza, tensione di picco
+e tensione picco-picco.
+</div>
+<b>Materiale:</b> generatore di funzioni, oscilloscopio, cavi
+e sonda adeguata.
+
+<b>Procedimento:</b>
+<ol>
+<li>Collegare l'uscita del generatore al canale dell'oscilloscopio.</li>
+<li>Impostare un segnale sinusoidale di 1 kHz.</li>
+<li>Impostare un'ampiezza di 4 Vpp, con offset nullo.</li>
+<li>Regolare Volt/div e Time/div.</li>
+<li>Misurare le divisioni occupate dal periodo.</li>
+<li>Misurare le divisioni occupate dal picco-picco.</li>
+</ol>
+<div class="example">
+<b>Dati di esempio:</b>
+<br>Time/div = 0,2 ms/div.
+<br>Periodo = 5 divisioni.
+<br>T = 5 · 0,2 = 1 ms.
+<br>f = 1/0,001 = 1000 Hz.
+<br>Volt/div = 1 V/div.
+<br>Altezza picco-picco = 4 divisioni.
+<br>Vpp = 4 · 1 = 4 V.
+<br>Vp = 4/2 = <b>2 V</b>.
+</div>
+
+<h3>5.4 Esperienza di laboratorio n. 2</h3>
+<div class="card">
+<b>Titolo:</b> Carica e scarica di un condensatore.
+<br><b>Obiettivo:</b> osservare sperimentalmente la risposta
+di un circuito RC.
+</div>
+<p>Un circuito RC è formato da una resistenza R e da un
+condensatore C.</p>
+<div class="diagram">
+<svg viewBox="0 0 640 255" width="100%">
+ <rect x="10" y="10" width="620" height="235" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <!-- Generatore V a sinistra -->
+ <circle cx="95" cy="112" r="22" fill="#eaf3ff" stroke="#1455a0" stroke-width="2.5"/>
+ <text x="95" y="117" text-anchor="middle" fill="#1455a0" font-size="15" font-weight="bold">V</text>
+ <text x="95" y="150" text-anchor="middle" fill="#475569" font-size="11">Generatore</text>
+
+ <!-- Filo superiore fino a R -->
+ <polyline points="95,90 95,62 190,62" fill="none" stroke="#1455a0" stroke-width="2.8" stroke-linejoin="round"/>
+ <!-- Resistore R -->
+ <polyline points="190,62 205,47 220,77 235,47 250,77 265,47 280,77 295,62"
+  fill="none" stroke="#1455a0" stroke-width="2.8" stroke-linejoin="round"/>
+ <text x="242" y="35" text-anchor="middle" fill="#17243a" font-size="14" font-weight="bold">R</text>
+
+ <!-- Filo verso condensatore C -->
+ <line x1="295" y1="62" x2="430" y2="62" stroke="#1455a0" stroke-width="2.8"/>
+ <line x1="430" y1="62" x2="430" y2="96" stroke="#1455a0" stroke-width="2.8"/>
+ <!-- Armature parallele di C -->
+ <line x1="402" y1="96" x2="458" y2="96" stroke="#1455a0" stroke-width="3.5"/>
+ <line x1="402" y1="116" x2="458" y2="116" stroke="#1455a0" stroke-width="3.5"/>
+ <text x="476" y="111" fill="#17243a" font-size="14" font-weight="bold">C</text>
+
+ <!-- Ritorno in basso -->
+ <polyline points="430,116 430,174 95,174 95,134" fill="none" stroke="#1455a0" stroke-width="2.8" stroke-linejoin="round"/>
+
+ <!-- Collegamento a Terra (GND) dal ramo inferiore -->
+ <line x1="262" y1="174" x2="262" y2="192" stroke="#16865a" stroke-width="2.8"/>
+ <line x1="242" y1="192" x2="282" y2="192" stroke="#16865a" stroke-width="3"/>
+ <line x1="248" y1="198" x2="276" y2="198" stroke="#16865a" stroke-width="2.5"/>
+ <line x1="254" y1="204" x2="270" y2="204" stroke="#16865a" stroke-width="2"/>
+ <text x="292" y="198" fill="#16865a" font-size="12" font-weight="bold">GND (Terra)</text>
+
+ <text x="320" y="232" text-anchor="middle" fill="#17243a" font-size="12" font-weight="bold">Circuito serie RC con riferimento di massa/terra (GND)</text>
+</svg>
+</div>
+
+<h3>La costante di tempo</h3>
+<div class="formula">τ = R · C</div>
+<p>Durante la carica:</p>
+<div class="formula">Vc(t) = V · (1 - e<sup>-t/RC</sup>)</div>
+<p>Durante la scarica:</p>
+<div class="formula">Vc(t) = V0 · e<sup>-t/RC</sup></div>
+
+<div class="diagram">
+<svg id="rcSvg" viewBox="0 0 640 285" width="100%">
+ <rect x="10" y="10" width="620" height="265" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+ <rect x="24" y="20" width="592" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+ <line x1="45" y1="36" x2="77" y2="36" stroke="#16865a" stroke-width="3.5"/>
+ <text x="85" y="41" fill="#16865a" font-size="12" font-weight="bold">Carica Vc(t) → V</text>
+ <line x1="275" y1="36" x2="307" y2="36" stroke="#e87932" stroke-width="3.5"/>
+ <text x="315" y="41" fill="#e06d1b" font-size="12" font-weight="bold">Scarica Vc(t) → 0 V</text>
+
+ <line x1="70" y1="225" x2="595" y2="225" stroke="#475569" stroke-width="1.8"/>
+ <polygon points="599,225 590,221 590,229" fill="#475569"/>
+ <line x1="70" y1="232" x2="70" y2="68" stroke="#475569" stroke-width="1.8"/>
+ <polygon points="70,64 66,73 74,73" fill="#475569"/>
+
+ <text x="58" y="82" fill="#334155" font-size="12" font-weight="bold" text-anchor="end">5V</text>
+ <text x="58" y="229" fill="#334155" font-size="12" font-weight="bold" text-anchor="end">0V</text>
+ <text x="595" y="244" fill="#334155" font-size="12" font-weight="bold" text-anchor="end">Tempo t</text>
+
+ <line x1="70" y1="80" x2="575" y2="80" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+ <line id="tauMarkerLine" x1="171" y1="76" x2="171" y2="229" stroke="#1455a0" stroke-width="1.5" stroke-dasharray="3 3"/>
+ <text id="tauMarkerText" x="171" y="242" fill="#1455a0" font-size="11" font-weight="bold" text-anchor="middle">1τ</text>
+
+ <path id="rcChargePath" d="" fill="none" stroke="#16865a" stroke-width="3.5" stroke-linecap="round"/>
+ <path id="rcDischargePath" d="" fill="none" stroke="#e87932" stroke-width="3.5" stroke-linecap="round"/>
+ <circle id="rcChargeDot" cx="171" cy="133.4" r="5" fill="#16865a"/>
+ <circle id="rcDischargeDot" cx="171" cy="171.6" r="5" fill="#e87932"/>
+
+ <text x="320" y="264" text-anchor="middle" fill="#17243a" font-size="12" font-weight="bold">Andamento esponenziale di carica e scarica in un circuito RC</text>
+</svg>
+
+<div class="controls-panel">
+ <div class="control-item">
+  <label for="rcR">Resistenza R <span class="control-value" id="rcRVal">10 kΩ</span></label>
+  <input type="range" id="rcR" min="1" max="50" step="1" value="10" oninput="updateRCSim()">
+ </div>
+ <div class="control-item">
+  <label for="rcC">Capacità C <span class="control-value" id="rcCVal">100 µF</span></label>
+  <input type="range" id="rcC" min="10" max="470" step="10" value="100" oninput="updateRCSim()">
+ </div>
+ <div class="control-item">
+  <label for="rcV">Tensione V <span class="control-value" id="rcVVal">5,0 V</span></label>
+  <input type="range" id="rcV" min="2" max="12" step="1" value="5" oninput="updateRCSim()">
+ </div>
+</div>
+<div class="readout-strip" id="rcReadout">
+ <span><b>Costante τ = R·C:</b> 1,00 s</span>
+ <span><b>A 1τ (63,2%):</b> Carica 3,16 V | Scarica 1,84 V</span>
+ <span><b>Esaurimento (~5τ):</b> 5,00 s</span>
+</div>
+</div>
+
+<p>Dopo una costante di tempo τ:</p>
+<ul>
+<li>In carica, il condensatore raggiunge circa il 63,2%
+della tensione finale.</li>
+<li>In scarica, rimane circa il 36,8% della tensione iniziale.</li>
+</ul>
+<p>Dopo circa 5τ, il processo è praticamente concluso.</p>
+
+<h3>Procedura sperimentale</h3>
+<ol>
+<li>Realizzare un circuito con R = 10 kΩ e C = 100 µF.</li>
+<li>Calcolare τ = R · C = 1 secondo.</li>
+<li>Applicare una tensione continua di 5 V tramite un circuito
+di comando sicuro.</li>
+<li>Osservare la tensione ai capi del condensatore.</li>
+<li>Registrare i valori di tensione a intervalli regolari.</li>
+<li>Commutare il circuito in scarica attraverso la resistenza.</li>
+<li>Osservare la diminuzione esponenziale della tensione.</li>
+</ol>
+
+<table>
+<tr><th>Tempo</th><th>Carica teorica</th><th>Scarica teorica</th></tr>
+<tr><td>0τ</td><td>0 V</td><td>5,00 V</td></tr>
+<tr><td>1τ</td><td>3,16 V</td><td>1,84 V</td></tr>
+<tr><td>2τ</td><td>4,32 V</td><td>0,68 V</td></tr>
+<tr><td>3τ</td><td>4,75 V</td><td>0,25 V</td></tr>
+<tr><td>5τ</td><td>4,97 V</td><td>0,03 V</td></tr>
+</table>
+<p class="small">Valori teorici arrotondati, con tensione iniziale/finale di 5 V.</p>
+
+<div class="card">
+<b>Sicurezza:</b> utilizzare alimentatori didattici a bassa tensione,
+condensatori con tensione nominale adeguata e rispettare la polarità
+dei condensatori elettrolitici. Non effettuare prove direttamente
+sulla rete elettrica. Verificare anche la massa della sonda
+dell'oscilloscopio.
+</div>
+</section>
+
+<section id="esercizi">
+<h2>Esercizi di riepilogo</h2>
+
+<h3>Esercizio 1 – Periodo e frequenza</h3>
+<p>Un segnale ha frequenza di 500 Hz. Calcolare il periodo.</p>
+<button onclick="toggle('a1')">Mostra soluzione</button>
+<div class="answer" id="a1">
+T = 1/f = 1/500 = 0,002 s = <b>2 ms</b>.
+</div>
+
+<h3>Esercizio 2 – Valore efficace</h3>
+<p>Una tensione sinusoidale ha valore massimo di 100 V.
+Calcolare il valore efficace.</p>
+<button onclick="toggle('a2')">Mostra soluzione</button>
+<div class="answer" id="a2">
+Veff = 100/√2 = <b>70,71 V</b>.
+</div>
+
+<h3>Esercizio 3 – Reattanza induttiva</h3>
+<p>Un induttore da 50 mH è alimentato a 100 Hz.
+Calcolare XL.</p>
+<button onclick="toggle('a3')">Mostra soluzione</button>
+<div class="answer" id="a3">
+XL = 2π · 100 · 0,05 = <b>31,42 Ω</b>.
+</div>
+
+<h3>Esercizio 4 – Reattanza capacitiva</h3>
+<p>Un condensatore da 47 µF è alimentato a 1 kHz.
+Calcolare XC.</p>
+<button onclick="toggle('a4')">Mostra soluzione</button>
+<div class="answer" id="a4">
+XC = 1/(2π · 1000 · 47·10⁻⁶)
+<br><b>XC ≈ 3,39 Ω</b>.
+</div>
+
+<h3>Esercizio 5 – Costante di tempo</h3>
+<p>Un circuito RC ha R = 22 kΩ e C = 47 µF.
+Calcolare la costante di tempo.</p>
+<button onclick="toggle('a5')">Mostra soluzione</button>
+<div class="answer" id="a5">
+τ = 22000 · 0,000047 = <b>1,034 s</b>.
+</div>
+</section>
+
+<section id="verifica">
+<h2>Verifica interattiva finale</h2>
+<p>Rispondi alle domande e controlla il tuo livello di preparazione.</p>
+<div class="quiz" id="quiz">
+<div class="card">
+<b>1. Qual è la frequenza di un segnale con periodo 10 ms?</b>
+<label><input type="radio" name="q1" value="0"> 10 Hz</label>
+<label><input type="radio" name="q1" value="1"> 100 Hz</label>
+<label><input type="radio" name="q1" value="2"> 1000 Hz</label>
+</div>
+<div class="card">
+<b>2. Qual è il valore efficace di una sinusoide con picco 10 V?</b>
+<label><input type="radio" name="q2" value="0"> 10 V</label>
+<label><input type="radio" name="q2" value="1"> 7,07 V</label>
+<label><input type="radio" name="q2" value="2"> 20 V</label>
+</div>
+<div class="card">
+<b>3. In un induttore ideale, la corrente:</b>
+<label><input type="radio" name="q3" value="0"> Anticipa la tensione di 90°</label>
+<label><input type="radio" name="q3" value="1"> È in fase con la tensione</label>
+<label><input type="radio" name="q3" value="2"> È in ritardo di 90°</label>
+</div>
+<div class="card">
+<b>4. Come si collegano due condensatori in parallelo?</b>
+<label><input type="radio" name="q4" value="0"> Le capacità si sommano</label>
+<label><input type="radio" name="q4" value="1"> Si sommano gli inversi</label>
+<label><input type="radio" name="q4" value="2"> Le capacità si sottraggono</label>
+</div>
+<div class="card">
+<b>5. Qual è la costante di tempo di un circuito RC?</b>
+<label><input type="radio" name="q5" value="0"> R/C</label>
+<label><input type="radio" name="q5" value="1"> R · C</label>
+<label><input type="radio" name="q5" value="2"> R + C</label>
+</div>
+<div class="card">
+<b>6. Che cosa misura il comando Volt/div?</b>
+<label><input type="radio" name="q6" value="0"> La tensione per divisione verticale</label>
+<label><input type="radio" name="q6" value="1"> Il tempo per divisione</label>
+<label><input type="radio" name="q6" value="2"> La frequenza</label>
+</div>
+<button onclick="correggi()">Correggi verifica</button>
+<button onclick="resetQuiz()">Ricomincia</button>
+<div id="risultato"></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<b>IL REGIME IN CORRENTE ALTERNATA</b>
+<p>Materiale didattico – Classe III ITIS</p>
+<p>Elettrotecnica ed Elettronica</p>
+</footer>
+
+<script>
+function fmtIt(num, decimals=2){
+ return Number(num).toFixed(decimals).replace(".", ",");
+}
+
+function toggle(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+
+function correggi(){
+ const soluzioni=[1,1,2,0,1,0];
+ let punti=0;
+ for(let i=1;i<=6;i++){
+  const scelta=document.querySelector('input[name="q'+i+'"]:checked');
+  if(scelta && Number(scelta.value)===soluzioni[i-1]){
+   punti++;
+  }
+ }
+ const esito=document.getElementById("risultato");
+ let giudizio="";
+ if(punti===6) giudizio="Ottimo! Preparazione eccellente.";
+ else if(punti>=4) giudizio="Buon risultato! Continua a esercitarti.";
+ else giudizio="Ripassa i capitoli e riprova.";
+ esito.innerHTML="<h3>Risultato: "+punti+"/6</h3><p>"+giudizio+"</p>";
+ esito.scrollIntoView({behavior:"smooth"});
+}
+
+function resetQuiz(){
+ document.querySelectorAll('#quiz input').forEach(x=>x.checked=false);
+ document.getElementById("risultato").innerHTML="";
+}
+
+/* 1. Generatore rotante interattivo */
+function updateGenerator(){
+ const f = Number(document.getElementById("genFreq").value);
+ const B = Number(document.getElementById("genB").value);
+ const S = 0.1;
+ const N = 1;
+ const omega = 2 * Math.PI * f;
+ const periodMs = (1000 / f);
+ const emax = N * B * S * omega;
+ const durationSec = Math.max(0.8, 4.5 * (50 / f));
+
+ document.getElementById("genFreqVal").textContent = f + " Hz";
+ document.getElementById("genBVal").textContent = fmtIt(B, 1) + " T";
+ document.getElementById("bFieldLabel").textContent = "Campo magnetico B = " + fmtIt(B, 1) + " T (da N verso S)";
+ document.getElementById("spiraFrame").style.setProperty("--spin-dur", durationSec.toFixed(2) + "s");
+
+ document.getElementById("genReadout").innerHTML =
+  "<span><b>Pulsazione ω:</b> " + fmtIt(omega, 2) + " rad/s</span>" +
+  "<span><b>Periodo T:</b> " + fmtIt(periodMs, 1) + " ms</span>" +
+  "<span><b>E<sub>max</sub> (N=1, S=0,1 m²):</b> " + fmtIt(emax, 2) + " V</span>";
+}
+
+/* 2. Sinusoide e frequenza interattiva */
+function updateSinWave(){
+ const f = Number(document.getElementById("sinFreq").value);
+ const ampPx = Number(document.getElementById("sinAmp").value);
+ const periodMs = 1000 / f;
+ const omega = 2 * Math.PI * f;
+
+ document.getElementById("sinFreqVal").textContent = f + " Hz";
+ document.getElementById("sinAmpVal").textContent = ampPx + " px";
+
+ const xStart = 70, xEnd = 570, yZero = 130;
+ const baseCycles = 2;
+ const pxPerPeriod = ((xEnd - xStart) / baseCycles) * (50 / f);
+ const clampedPeriodPx = Math.max(70, Math.min(360, pxPerPeriod));
+
+ let d = "";
+ const steps = 180;
+ for(let i=0; i<=steps; i++){
+  const x = xStart + (i / steps) * (xEnd - xStart);
+  const phase = (2 * Math.PI * (x - xStart)) / clampedPeriodPx;
+  const y = yZero - ampPx * Math.sin(phase);
+  d += (i === 0 ? "M" : " L") + x.toFixed(1) + " " + y.toFixed(1);
+ }
+ document.getElementById("sinCurvePath").setAttribute("d", d);
+
+ const periodEndX = Math.min(xEnd, xStart + clampedPeriodPx);
+ document.getElementById("sinPeriodLine").setAttribute("x2", periodEndX.toFixed(1));
+ document.getElementById("sinPeriodEndTick").setAttribute("x1", periodEndX.toFixed(1));
+ document.getElementById("sinPeriodEndTick").setAttribute("x2", periodEndX.toFixed(1));
+ const midX = (xStart + periodEndX) / 2;
+ const txtEl = document.getElementById("sinPeriodText");
+ txtEl.setAttribute("x", midX.toFixed(1));
+ txtEl.textContent = "Periodo T = " + fmtIt(periodMs, 2) + " ms";
+
+ document.getElementById("sinReadout").innerHTML =
+  "<span><b>Frequenza f:</b> " + f + " Hz</span>" +
+  "<span><b>Periodo T:</b> " + fmtIt(periodMs, 2) + " ms</span>" +
+  "<span><b>Pulsazione ω:</b> " + fmtIt(omega, 1) + " rad/s</span>";
+}
+
+/* 3. Sfasamento φ interattivo */
+function buildSinePath(xStart, xEnd, yZero, amp, periodPx, phiDeg){
+ const phiRad = (phiDeg * Math.PI) / 180;
+ let d = "";
+ const steps = 180;
+ for(let i=0; i<=steps; i++){
+  const x = xStart + (i / steps) * (xEnd - xStart);
+  const theta = (2 * Math.PI * (x - xStart)) / periodPx + phiRad;
+  const y = yZero - amp * Math.sin(theta);
+  d += (i === 0 ? "M" : " L") + x.toFixed(1) + " " + y.toFixed(1);
+ }
+ return d;
+}
+
+function updatePhaseDiagram(){
+ const phi = Number(document.getElementById("phaseAngle").value);
+ const signStr = phi > 0 ? "+" + phi + "°" : phi + "°";
+ const phiRad = (phi * Math.PI) / 180;
+
+ document.getElementById("phaseAngleVal").textContent = signStr;
+ document.getElementById("phaseLegendB").textContent = "Segnale B: v₂(t) = Vmax sin(ωt " + (phi >= 0 ? "+ " + phi + "°" : "- " + Math.abs(phi) + "°") + ")";
+
+ document.getElementById("phaseWaveA").setAttribute("d", buildSinePath(65, 585, 145, 58, 240, 0));
+ document.getElementById("phaseWaveB").setAttribute("d", buildSinePath(65, 585, 145, 58, 240, phi));
+
+ let cond = "Segnali in fase (φ = 0°)";
+ if(phi > 0) cond = "Segnale B in anticipo di " + phi + "° rispetto ad A";
+ else if(phi < 0) cond = "Segnale B in ritardo di " + Math.abs(phi) + "° rispetto ad A";
+
+ document.getElementById("phaseCaption").textContent = "Sfasamento φ = " + signStr + " — " + cond;
+ document.getElementById("phaseReadout").innerHTML =
+  "<span><b>Sfasamento φ:</b> " + signStr + " (" + fmtIt(phiRad, 2) + " rad)</span>" +
+  "<span><b>Condizione:</b> " + cond + "</span>";
+}
+
+function setPhase(deg){
+ document.getElementById("phaseAngle").value = deg;
+ updatePhaseDiagram();
+}
+
+/* Simulazione Serie / Parallelo R, L, C */
+function drawCompSymbol(type, cx, cy, label, valueText){
+ if(type === "R"){
+  return `
+   <polyline points="${cx-36},${cy} ${cx-24},${cy-13} ${cx-12},${cy+13} ${cx},${cy-13} ${cx+12},${cy+13} ${cx+24},${cy-13} ${cx+36},${cy}"
+    fill="none" stroke="#1455a0" stroke-width="2.8" stroke-linejoin="round"/>
+   <text x="${cx}" y="${cy-22}" text-anchor="middle" fill="#17243a" font-size="12" font-weight="bold">${label} = ${valueText}</text>
+  `;
+ }
+ if(type === "L"){
+  return `
+   <path d="M${cx-36} ${cy} H${cx-24} A6 9 0 0 1 ${cx-12} ${cy} A6 9 0 0 1 ${cx} ${cy} A6 9 0 0 1 ${cx+12} ${cy} A6 9 0 0 1 ${cx+24} ${cy} H${cx+36}"
+    fill="none" stroke="#e87932" stroke-width="2.8"/>
+   <text x="${cx}" y="${cy-22}" text-anchor="middle" fill="#17243a" font-size="12" font-weight="bold">${label} = ${valueText}</text>
+  `;
+ }
+ return `
+  <line x1="${cx-36}" y1="${cy}" x2="${cx-5}" y2="${cy}" stroke="#16865a" stroke-width="2.8"/>
+  <line x1="${cx-5}" y1="${cy-16}" x2="${cx-5}" y2="${cy+16}" stroke="#16865a" stroke-width="3.5"/>
+  <line x1="${cx+5}" y1="${cy-16}" x2="${cx+5}" y2="${cy+16}" stroke="#16865a" stroke-width="3.5"/>
+  <line x1="${cx+5}" y1="${cy}" x2="${cx+36}" y2="${cy}" stroke="#16865a" stroke-width="2.8"/>
+  <text x="${cx}" y="${cy-24}" text-anchor="middle" fill="#17243a" font-size="12" font-weight="bold">${label} = ${valueText}</text>
+ `;
+}
+
+function updateNetworkSim(){
+ const comp = document.getElementById("netComp").value;
+ const topo = document.getElementById("netTopo").value;
+ const v1 = Number(document.getElementById("netVal1").value);
+ const v2 = Number(document.getElementById("netVal2").value);
+
+ const unit = comp === "R" ? "Ω" : (comp === "L" ? "mH" : "µF");
+ const compName = comp === "R" ? "Resistori (Ω)" : (comp === "L" ? "Induttori (mH)" : "Condensatori (µF)");
+ const topoName = topo === "series" ? "Serie" : "Parallelo";
+
+ document.getElementById("netCompVal").textContent = compName;
+ document.getElementById("netTopoVal").textContent = topoName;
+ document.getElementById("netVal1Label").textContent = v1 + " " + unit;
+ document.getElementById("netVal2Label").textContent = v2 + " " + unit;
+
+ const additiveInSeries = (comp === "R" || comp === "L");
+ let eqVal = 0;
+ let formulaText = "";
+ let ruleNote = "";
+
+ if(topo === "series"){
+  if(additiveInSeries){
+   eqVal = v1 + v2;
+   formulaText = comp + "tot = " + comp + "1 + " + comp + "2";
+   ruleNote = "In serie " + comp + "1 e " + comp + "2 si sommano";
+  } else {
+   eqVal = (v1 * v2) / (v1 + v2);
+   formulaText = "Ctot = (C1 · C2) / (C1 + C2)";
+   ruleNote = "In serie le capacità si combinano come l'inverso della somma degli inversi";
+  }
+ } else {
+  if(additiveInSeries){
+   eqVal = (v1 * v2) / (v1 + v2);
+   formulaText = comp + "tot = (" + comp + "1 · " + comp + "2) / (" + comp + "1 + " + comp + "2)";
+   ruleNote = "In parallelo il valore equivalente è minore del più piccolo";
+  } else {
+   eqVal = v1 + v2;
+   formulaText = "Ctot = C1 + C2";
+   ruleNote = "In parallelo le capacità si sommano direttamente";
+  }
+ }
+
+ let svgInner = "";
+ if(topo === "series"){
+  svgInner = `
+   <text x="320" y="34" text-anchor="middle" fill="#1455a0" font-size="13" font-weight="bold">Schema in Serie — ${compName}</text>
+   <line x1="70" y1="108" x2="174" y2="108" stroke="#475569" stroke-width="2.5"/>
+   ${drawCompSymbol(comp, 210, 108, comp + "1", v1 + " " + unit)}
+   <line x1="246" y1="108" x2="394" y2="108" stroke="#475569" stroke-width="2.5"/>
+   ${drawCompSymbol(comp, 430, 108, comp + "2", v2 + " " + unit)}
+   <line x1="466" y1="108" x2="570" y2="108" stroke="#475569" stroke-width="2.5"/>
+   <circle cx="70" cy="108" r="5" fill="#1455a0"/>
+   <circle cx="570" cy="108" r="5" fill="#1455a0"/>
+   <text x="70" y="132" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+   <text x="570" y="132" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+   <text x="320" y="182" text-anchor="middle" fill="#103e78" font-size="13" font-weight="bold">Equivalente tra A e B: ${comp}tot = ${fmtIt(eqVal, 2)} ${unit}</text>
+  `;
+ } else {
+  svgInner = `
+   <text x="320" y="32" text-anchor="middle" fill="#1455a0" font-size="13" font-weight="bold">Schema in Parallelo — ${compName}</text>
+   <line x1="70" y1="112" x2="145" y2="112" stroke="#475569" stroke-width="2.5"/>
+   <line x1="145" y1="74" x2="145" y2="150" stroke="#475569" stroke-width="2.5"/>
+   <line x1="145" y1="74" x2="284" y2="74" stroke="#475569" stroke-width="2.5"/>
+   ${drawCompSymbol(comp, 320, 74, comp + "1", v1 + " " + unit)}
+   <line x1="356" y1="74" x2="495" y2="74" stroke="#475569" stroke-width="2.5"/>
+
+   <line x1="145" y1="150" x2="284" y2="150" stroke="#475569" stroke-width="2.5"/>
+   ${drawCompSymbol(comp, 320, 150, comp + "2", v2 + " " + unit)}
+   <line x1="356" y1="150" x2="495" y2="150" stroke="#475569" stroke-width="2.5"/>
+
+   <line x1="495" y1="74" x2="495" y2="150" stroke="#475569" stroke-width="2.5"/>
+   <line x1="495" y1="112" x2="570" y2="112" stroke="#475569" stroke-width="2.5"/>
+   <circle cx="70" cy="112" r="5" fill="#1455a0"/>
+   <circle cx="570" cy="112" r="5" fill="#1455a0"/>
+   <text x="70" y="134" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+   <text x="570" y="134" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+   <text x="320" y="192" text-anchor="middle" fill="#103e78" font-size="13" font-weight="bold">Equivalente tra A e B: ${comp}tot = ${fmtIt(eqVal, 2)} ${unit}</text>
+  `;
+ }
+
+ document.getElementById("netDiagramContent").innerHTML = svgInner;
+ document.getElementById("netReadout").innerHTML =
+  "<span><b>Equivalente:</b> " + fmtIt(eqVal, 2) + " " + unit + "</span>" +
+  "<span><b>Formula:</b> " + formulaText + "</span>" +
+  "<span><b>Regola:</b> " + ruleNote + "</span>";
+}
+
+/* 4. Reattanza L / C / R e sfasamento interattivo */
+function updateReactanceDiagram(){
+ const type = document.getElementById("compType").value;
+ const f = Number(document.getElementById("reactFreq").value);
+ const val = Number(document.getElementById("compValue").value);
+ const omega = 2 * Math.PI * f;
+
+ document.getElementById("reactFreqVal").textContent = f + " Hz";
+
+ let shiftDeg = 0;
+ let xVal = 0;
+ let unitLabel = "";
+ let badgeText = "";
+ let legendText = "";
+ let captionText = "";
+ let effectText = "";
+
+ if(type === "C"){
+  shiftDeg = 90;
+  const cFarad = val * 1e-6;
+  xVal = 1 / (omega * cFarad);
+  unitLabel = val + " µF";
+  badgeText = "Condensatore C";
+  legendText = "Corrente i(t) in anticipo di 90° (Condensatore C)";
+  captionText = "Condensatore ideale: corrente in anticipo di 90° rispetto alla tensione";
+  effectText = "XC diminuisce all'aumentare di f";
+ } else if(type === "L"){
+  shiftDeg = -90;
+  const lHenry = val * 1e-3;
+  xVal = omega * lHenry;
+  unitLabel = val + " mH";
+  badgeText = "Induttore L";
+  legendText = "Corrente i(t) in ritardo di 90° (Induttore L)";
+  captionText = "Induttore ideale: corrente in ritardo di 90° rispetto alla tensione";
+  effectText = "XL cresce all'aumentare di f";
+ } else {
+  shiftDeg = 0;
+  xVal = val;
+  unitLabel = val + " Ω";
+  badgeText = "Resistore R";
+  legendText = "Corrente i(t) in fase (0°) con la tensione v(t)";
+  captionText = "Resistore ideale: tensione e corrente in fase (sfasamento 0°)";
+  effectText = "R non dipende dalla frequenza";
+ }
+
+ document.getElementById("compValueVal").textContent = unitLabel;
+ document.getElementById("compTypeVal").textContent = badgeText;
+ document.getElementById("reactanceLegendI").textContent = legendText;
+ document.getElementById("reactanceCaption").textContent = captionText;
+
+ document.getElementById("vReactWave").setAttribute("d", buildSinePath(65, 585, 150, 56, 240, 0));
+ document.getElementById("iReactWave").setAttribute("d", buildSinePath(65, 585, 150, 56, 240, shiftDeg));
+
+ const phaseSummary = shiftDeg > 0 ? "+90° (anticipo)" : (shiftDeg < 0 ? "-90° (ritardo)" : "0° (in fase)");
+ document.getElementById("reactReadout").innerHTML =
+  "<span><b>Valore opposizione (" + type + "):</b> " + fmtIt(xVal, 2) + " Ω</span>" +
+  "<span><b>Fase corrente:</b> " + phaseSummary + "</span>" +
+  "<span><b>Comportamento:</b> " + effectText + "</span>";
+}
+
+/* 5. Oscilloscopio interattivo */
+function updateScopeSim(){
+ const voltDiv = Number(document.getElementById("scopeVoltDiv").value);
+ const timeDivMs = Number(document.getElementById("scopeTimeDiv").value);
+ const freqHz = Number(document.getElementById("scopeFreq").value);
+
+ const vppFixed = 4.0;
+ const vpFixed = vppFixed / 2;
+ const periodMs = 1000 / freqHz;
+ const periodDiv = periodMs / timeDivMs;
+ const heightDiv = vppFixed / voltDiv;
+
+ document.getElementById("scopeVoltDivVal").textContent = fmtIt(voltDiv, 1) + " V/div";
+ document.getElementById("scopeTimeDivVal").textContent = fmtIt(timeDivMs, 1) + " ms/div";
+ document.getElementById("scopeFreqVal").textContent = freqHz + " Hz";
+
+ const divWidthPx = 57;
+ const divHeightPx = 41.5;
+ const yCenter = 146;
+ const xStart = 35, xEnd = 605;
+
+ const ampPx = Math.min(115, (vpFixed / voltDiv) * divHeightPx);
+ const periodPx = Math.max(12, periodDiv * divWidthPx);
+
+ let d = "";
+ const steps = 320;
+ for(let i=0; i<=steps; i++){
+  const x = xStart + (i / steps) * (xEnd - xStart);
+  const angle = (2 * Math.PI * (x - xStart)) / periodPx;
+  const y = yCenter - ampPx * Math.sin(angle);
+  d += (i === 0 ? "M" : " L") + x.toFixed(1) + " " + y.toFixed(1);
+ }
+ document.getElementById("scopeTrace").setAttribute("d", d);
+
+ document.getElementById("scopeReadout").innerHTML =
+  "<span><b>Segnale:</b> " + fmtIt(vppFixed, 1) + " Vpp (" + fmtIt(vpFixed, 1) + " Vp)</span>" +
+  "<span><b>Periodo T:</b> " + fmtIt(periodMs, 2) + " ms (" + fmtIt(periodDiv, 1) + " div)</span>" +
+  "<span><b>Altezza traccia:</b> " + fmtIt(heightDiv, 1) + " div</span>";
+}
+
+/* 6. Costante di tempo τ = R·C interattiva */
+function updateRCSim(){
+ const rKohm = Number(document.getElementById("rcR").value);
+ const cUf = Number(document.getElementById("rcC").value);
+ const vVolt = Number(document.getElementById("rcV").value);
+
+ const tauSec = (rKohm * 1e3) * (cUf * 1e-6);
+ const vcAt1TauCharge = vVolt * (1 - Math.exp(-1));
+ const vcAt1TauDischarge = vVolt * Math.exp(-1);
+ const t5Tau = 5 * tauSec;
+
+ document.getElementById("rcRVal").textContent = rKohm + " kΩ";
+ document.getElementById("rcCVal").textContent = cUf + " µF";
+ document.getElementById("rcVVal").textContent = fmtIt(vVolt, 1) + " V";
+
+ const x0 = 70, xMax = 575, y0 = 225, yTop = 80;
+ const spanX = xMax - x0;
+ const spanY = y0 - yTop;
+
+ const tauPx = Math.max(24, Math.min(260, spanX / 5));
+ const totalTimeShown = (spanX / tauPx) * tauSec;
+
+ let chargePath = "";
+ let dischargePath = "";
+ const steps = 160;
+ for(let i=0; i<=steps; i++){
+  const frac = i / steps;
+  const x = x0 + frac * spanX;
+  const tRatio = frac * (totalTimeShown / tauSec);
+  const vcCh = vVolt * (1 - Math.exp(-tRatio));
+  const vcDis = vVolt * Math.exp(-tRatio);
+
+  const yCh = y0 - (vcCh / vVolt) * spanY;
+  const yDis = y0 - (vcDis / vVolt) * spanY;
+
+  chargePath += (i === 0 ? "M" : " L") + x.toFixed(1) + " " + yCh.toFixed(1);
+  dischargePath += (i === 0 ? "M" : " L") + x.toFixed(1) + " " + yDis.toFixed(1);
+ }
+
+ document.getElementById("rcChargePath").setAttribute("d", chargePath);
+ document.getElementById("rcDischargePath").setAttribute("d", dischargePath);
+
+ const tauX = x0 + tauPx;
+ const y1Ch = y0 - (1 - Math.exp(-1)) * spanY;
+ const y1Dis = y0 - Math.exp(-1) * spanY;
+
+ document.getElementById("tauMarkerLine").setAttribute("x1", tauX.toFixed(1));
+ document.getElementById("tauMarkerLine").setAttribute("x2", tauX.toFixed(1));
+ document.getElementById("tauMarkerText").setAttribute("x", tauX.toFixed(1));
+ document.getElementById("tauMarkerText").textContent = "1τ (" + fmtIt(tauSec, 2) + " s)";
+
+ document.getElementById("rcChargeDot").setAttribute("cx", tauX.toFixed(1));
+ document.getElementById("rcChargeDot").setAttribute("cy", y1Ch.toFixed(1));
+ document.getElementById("rcDischargeDot").setAttribute("cx", tauX.toFixed(1));
+ document.getElementById("rcDischargeDot").setAttribute("cy", y1Dis.toFixed(1));
+
+ document.getElementById("rcReadout").innerHTML =
+  "<span><b>Costante τ = R·C:</b> " + fmtIt(tauSec, 2) + " s</span>" +
+  "<span><b>A 1τ:</b> Carica " + fmtIt(vcAt1TauCharge, 2) + " V (63,2%) | Scarica " + fmtIt(vcAt1TauDischarge, 2) + " V (36,8%)</span>" +
+  "<span><b>Esaurimento (~5τ):</b> " + fmtIt(t5Tau, 2) + " s</span>";
+}
+
+/* Inizializzazione all'avvio */
+updateGenerator();
+updateSinWave();
+updatePhaseDiagram();
+updateNetworkSim();
+updateReactanceDiagram();
+updateScopeSim();
+updateRCSim();
+</script>
+</body>
+</html>
